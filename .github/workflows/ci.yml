@@ -33,6 +33,7 @@ jobs:
 
       - name: Build and test on Windows
         if: runner.os == 'Windows'
+        shell: cmd
         run: ci.bat
 
       - name: Upload Unix artifact
