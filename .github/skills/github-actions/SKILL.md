@@ -55,7 +55,7 @@ description: Створює кросплатформні CI-скрипти та 
    ```
    Не приглушуй вивід помилок і не використовуй успішний код завершення після невдалої команди.
 5. Створи або онови `.github/workflows/ci.yml` із push і pull_request тригерами для `develop` та `master`, однією job і матрицею всіх трьох ОС. Додай checkout action, один умовний запуск платформного скрипта та upload-artifact action. Build і test команди мають бути тільки у скриптах, а не повторюватися у YAML.
-6. Викликай `./ci.sh` на Linux/macOS і `ci.bat` на Windows. У workflow можна мати окремі умовні кроки для цих двох запусків; не додавай до YAML прямих команд `cmake` або `ctest`.
+6. Викликай `./ci.sh` на Linux/macOS і `ci.bat` на Windows. Для Windows-кроку в `.github/workflows/ci.yml` обов'язково вкажи `shell: cmd`, оскільки на `windows-latest` типовою оболонкою є PowerShell. У workflow можна мати окремі умовні кроки для цих двох запусків; не додавай до YAML прямих команд `cmake` або `ctest`.
 7. Налаштуй upload-artifact із унікальним ім'ям для кожної ОС у матриці, наприклад `hello-${{ matrix.os }}`, щоб job-и не конфліктували за ім'я артефакту. Вкажи шлях до Release-бінарника відповідної платформи: `build/hello` для звичайних Unix Makefiles/Ninja runners, `build/Release/hello.exe` для Windows Visual Studio generator. Використай платформну умову/вираз для вибору шляху та `if-no-files-found: error`, щоб відсутній executable не давав успішний CI.
 8. Не вставляй credentials, PAT, паролі або значення з `secrets` у workflow. Для checkout/upload використовуй офіційні actions з явно зафіксованими major-version tags, не додаючи власних токенів.
 9. Перед зміною наявного файлу порівняй його поведінку з вимогами. Не додавай дубльовані workflow jobs, triggers, запуск скриптів чи upload кроки. Якщо існуючий файл має користувацькі зміни, збережи сумісні зміни; при конфлікті зупинись і опиши його, а не перезаписуй файл.
@@ -66,6 +66,7 @@ description: Створює кросплатформні CI-скрипти та 
 - Переконайся, що тригери охоплюють `push` і `pull_request` на `develop` та `master`.
 - Переконайся, що є рівно одна job і матриця містить `ubuntu-latest`, `windows-latest`, `macos-latest`.
 - Переконайся, що кожна ОС запускає відповідно лише `./ci.sh` або `ci.bat`; у workflow немає команд `cmake` чи `ctest`.
+- Переконайся, що крок Windows запускає `ci.bat` з явно заданим `shell: cmd`.
 - Переконайся, що обидва скрипти незалежно виконують конфігурацію, Release-збірку всіх потрібних targets (включно з `hello` і тестовим executable) і CTest з виведенням помилок та з ненульовим кодом при невдачі.
 - Переконайся, що `ci.sh` має executable bit (`test -x ci.sh` на Unix).
 - Переконайся, що artifact upload має правильний шлях до `hello`/`hello.exe` та завершує job помилкою, якщо файл відсутній.
