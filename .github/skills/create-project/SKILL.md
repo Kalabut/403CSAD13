@@ -1,11 +1,14 @@
 ---
-description: Створює базовий кросплатформний C++ Hello World за skill project-scaffold без CMake і тестів.
-agent: Build Engineer
+name: create-project
+description: "Створює базовий кросплатформний C++ Hello World за skill project-scaffold без CMake і тестів."
+disable-model-invocation: true
 ---
+
+Дотримуйся ролі, правил роботи з файлами, заборонених дій і критеріїв завершення з [agent manifest](../../agents/build-engineer.agent.md).
 
 # `/create-project`
 
-Виконай інструкції зі skill [.github/skills/project-scaffold/SKILL.md](../skills/project-scaffold/SKILL.md). Спершу прочитай skill повністю, потім застосуй його до кореня поточного проєкту. Не додавай кроків, що належать до CMake, тестування чи CI.
+Виконай інструкції зі skill [project-scaffold](../project-scaffold/SKILL.md). Спершу прочитай skill повністю, потім застосуй його до кореня поточного проєкту. Не додавай кроків, що належать до CMake, тестування чи CI.
 
 ## Передумови
 

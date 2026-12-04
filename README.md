@@ -11,16 +11,16 @@
 
 ## Запуск агента у VS Code
 
-Відкрийте каталог проєкту у VS Code і перейдіть до Copilot Chat. Manifest **Build Engineer**, усі 3 skills у `.github/skills/` та 6 команд у `.github/prompts/` уже створені й готові до запуску через агента **Build Engineer** у Copilot Chat. Виберіть його у списку агентів і запускайте потрібні slash-команди:
+Відкрийте каталог проєкту у VS Code Insiders і перейдіть до Copilot Chat. Manifest **Build Engineer**, три перевикористовувані skills і шість командних skills у `.github/skills/` уже створені. Виберіть **Build Engineer** у списку агентів і запускайте команди:
 
-1. `/init` — послідовно перевірити передумови й оркеструвати початкове налаштування.
+1. `/init-project` — послідовно перевірити передумови й оркеструвати початкове налаштування. Назву змінено, бо `/init` перекривається вбудованою командою Copilot.
 2. `/git-init` — перевірити Git-репозиторій, за потреби ініціалізувати його, створити або оновити `.gitignore` для `build/` і кешів та показати `git status`.
 3. `/create-project` — створити структуру каталогів, мінімальний Hello World у `src/`, README проєкту й початковий `.gitignore` (без CMake та тестів).
 4. `/create-build` — додати `CMakeLists.txt`, тестову функцію й тест `BasicAddition` із Google Test / CTest; перевірити локальну збірку та тести.
 5. `/create-actions` — створити `ci.sh`, `ci.bat` і `.github/workflows/ci.yml` із матрицею `ubuntu-latest`, `windows-latest`, `macos-latest`, де workflow викликає лише ці скрипти.
 6. `/check` — перевірити файли, конфігурацію, збірку й тест.
 
-Деталі структури та взаємодії компонентів наведено в [docs/architecture.md](docs/architecture.md).
+Команди оформлено як `.github/skills/<назва>/SKILL.md` з `disable-model-invocation: true`, а не як `.github/prompts/*.prompt.md`, відповідно до міграції prompt-файлів у VS Code Insiders. Деталі структури та взаємодії компонентів наведено в [docs/architecture.md](docs/architecture.md).
 
 ## Збірка й запуск проєкту
 

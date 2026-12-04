@@ -9,14 +9,26 @@ description: Створює та перевіряє кросплатформни
 
 # Skills і порядок роботи
 
-Використовуй спеціалізовані інструкції:
+Використовуй три перевикористовувані skills як спеціалізовані інструкції:
 
-1. `/git-init` — перевір Git-репозиторій, за потреби ініціалізуй його, створи або онови `.gitignore` для `build/` і кешів та покажи `git status`.
-2. `.github/skills/project-scaffold/SKILL.md` (`project-scaffold`), викликаний `/create-project` — створи структуру каталогів, мінімальний Hello World у `src/`, README проєкту й початковий `.gitignore`, без CMake і тестів.
-3. `.github/skills/build-and-test/SKILL.md` (`build-and-test`), викликаний `/create-build` — створи `CMakeLists.txt`, тестову функцію й тест `BasicAddition` із Google Test / CTest; перевір локальну збірку й тести.
-4. `.github/skills/github-actions/SKILL.md` (`github-actions`), викликаний `/create-actions` — створи `ci.sh`, `ci.bat` і `.github/workflows/ci.yml` з матрицею платформ, де workflow викликає лише ці скрипти.
+1. `.github/skills/project-scaffold/SKILL.md` (`project-scaffold`) — структура каталогів і мінімальний Hello World без CMake та тестів.
+2. `.github/skills/build-and-test/SKILL.md` (`build-and-test`) — CMake, тестова функція та Google Test / CTest `BasicAddition`.
+3. `.github/skills/github-actions/SKILL.md` (`github-actions`) — `ci.sh`, `ci.bat` і кросплатформний workflow.
 
-Працюй у цьому порядку: `/git-init`, `/create-project`, `/create-build`, `/create-actions`, потім `/check`. Зберігай наявні правила `.gitignore` під час створення початкового файлу проєкту. Заверши перевіркою всіх критеріїв успіху. Якщо потрібний skill недоступний, не вигадуй його інструкції — повідом про перешкоду.
+Командні skills із `disable-model-invocation: true` містять slash-команди та викликають відповідні перевикористовувані skills:
+
+- `.github/skills/git-init/SKILL.md` — `/git-init`.
+- `.github/skills/create-project/SKILL.md` — `/create-project`, використовує `project-scaffold`.
+- `.github/skills/create-build/SKILL.md` — `/create-build`, використовує `build-and-test`.
+- `.github/skills/create-actions/SKILL.md` — `/create-actions`, використовує `github-actions`.
+- `.github/skills/check/SKILL.md` — `/check`, лише перевірки.
+- `.github/skills/init-project/SKILL.md` — `/init-project`, оркестратор `init`.
+
+Працюй у такому порядку: `/git-init`, `/create-project`, `/create-build`, `/create-actions`, потім `/check`; повний ланцюжок запускай командою `/init-project`. Зберігай наявні правила `.gitignore` під час створення початкового файлу проєкту. Заверши перевіркою всіх критеріїв успіху. Якщо потрібний skill недоступний, не вигадуй його інструкції — повідом про перешкоду.
+
+## Адаптація для VS Code Insiders
+
+Slash-команди зберігаються як окремі command skills у `.github/skills/<command>/SKILL.md` із `disable-model-invocation: true`, а не як `.github/prompts/*.prompt.md`, відповідно до міграції формату prompt-файлів у VS Code Insiders. Команда Copilot `/init` уже вбудована, тому оркестратор проєкту має ім'я `/init-project` і викликається саме так.
 
 # Правила роботи з файлами
 

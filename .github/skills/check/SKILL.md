@@ -1,7 +1,10 @@
 ---
-description: Перевіряє структуру проєкту, skills, prompts, CMake, тести та CI без зміни вихідних файлів.
-agent: Build Engineer
+name: check
+description: "Перевіряє структуру проєкту, reusable і командні skills, CMake, тести та CI без зміни вихідних файлів."
+disable-model-invocation: true
 ---
+
+Дотримуйся ролі, правил роботи з файлами, заборонених дій і критеріїв завершення з [agent manifest](../../agents/build-engineer.agent.md).
 
 # `/check`
 
@@ -21,13 +24,13 @@ agent: Build Engineer
    - `.github/skills/project-scaffold/SKILL.md`
    - `.github/skills/build-and-test/SKILL.md`
    - `.github/skills/github-actions/SKILL.md`
-3. Перевір наявність усіх шести prompt-файлів:
-   - `.github/prompts/git-init.prompt.md`
-   - `.github/prompts/create-project.prompt.md`
-   - `.github/prompts/create-build.prompt.md`
-   - `.github/prompts/create-actions.prompt.md`
-   - `.github/prompts/check.prompt.md`
-   - `.github/prompts/init.prompt.md`
+3. Перевір наявність усіх шести командних skills:
+   - `.github/skills/git-init/SKILL.md`
+   - `.github/skills/create-project/SKILL.md`
+   - `.github/skills/create-build/SKILL.md`
+   - `.github/skills/create-actions/SKILL.md`
+   - `.github/skills/check/SKILL.md`
+   - `.github/skills/init-project/SKILL.md`
 4. Перевір структуру проєкту та наявність файлів `src/main.cpp`, `src/math_utils.hpp`, `src/math_utils.cpp`, `tests/test_math.cpp`, `CMakeLists.txt`, `ci.sh`, `ci.bat`, `.github/workflows/ci.yml`, `README.md`, `.gitignore`.
 5. Перевір, що `.gitignore` ігнорує `build/` через `git check-ignore -q build`, і що Git не відстежує жодного файла у `build/` через `git ls-files -- build/`.
 6. Перевір наявність/вивід програми `hello` і вміст CMake/test config. Запусти локальні перевірки:

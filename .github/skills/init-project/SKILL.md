@@ -1,11 +1,14 @@
 ---
-description: Послідовно оркеструє підготовку C++ Hello World, збірки, CI та фінальну перевірку з безпечним зупиненням при помилках.
-agent: Build Engineer
+name: init-project
+description: "Послідовно оркеструє підготовку C++ Hello World, збірки, CI та фінальну перевірку з безпечним зупиненням при помилках."
+disable-model-invocation: true
 ---
 
-# `/init`
+Дотримуйся ролі, правил роботи з файлами, заборонених дій і критеріїв завершення з [agent manifest](../../agents/build-engineer.agent.md).
 
-Оркеструй повний процес у точному порядку: `/git-init` → `/create-project` → `/create-build` → `/create-actions` → `/check`. Кожен крок виконуй за інструкціями відповідного prompt-файлу; не пропускай кроків і не вважай результат успішним без фактичної перевірки.
+# `/init-project` — оркестратор `init`
+
+Оркеструй повний процес у точному порядку: `/git-init` → `/create-project` → `/create-build` → `/create-actions` → `/check`. Кожен крок виконуй за інструкціями відповідного командного skill; не пропускай кроків і не вважай результат успішним без фактичної перевірки.
 
 ## Передумови
 
@@ -15,23 +18,23 @@ agent: Build Engineer
   - `.github/skills/project-scaffold/SKILL.md`
   - `.github/skills/build-and-test/SKILL.md`
   - `.github/skills/github-actions/SKILL.md`
-- Переконайся, що доступні всі п'ять prompt-команд:
-  - `.github/prompts/git-init.prompt.md`
-  - `.github/prompts/create-project.prompt.md`
-  - `.github/prompts/create-build.prompt.md`
-  - `.github/prompts/create-actions.prompt.md`
-  - `.github/prompts/check.prompt.md`
-- Переконайся, що всі необхідні інструменти доступні для запланованих кроків. Не створюй відсутні skills/prompts автоматично.
+- Переконайся, що доступні всі п'ять підкоманд:
+  - `.github/skills/git-init/SKILL.md`
+  - `.github/skills/create-project/SKILL.md`
+  - `.github/skills/create-build/SKILL.md`
+  - `.github/skills/create-actions/SKILL.md`
+  - `.github/skills/check/SKILL.md`
+- Переконайся, що всі необхідні інструменти доступні для запланованих кроків. Не створюй відсутні skills або команди автоматично.
 
 ## Дії (з правилами ідемпотентності)
 
 1. Якщо хоча б одна передумова не виконана, повідом конкретно, чого бракує, і заверши роботу до зміни файлів.
-2. Послідовно виконай інструкції prompt-файлів у такому порядку:
-   1. `.github/prompts/git-init.prompt.md`
-   2. `.github/prompts/create-project.prompt.md`
-   3. `.github/prompts/create-build.prompt.md`
-   4. `.github/prompts/create-actions.prompt.md`
-   5. `.github/prompts/check.prompt.md`
+2. Послідовно виконай інструкції командних skills у такому порядку:
+   1. `.github/skills/git-init/SKILL.md`
+   2. `.github/skills/create-project/SKILL.md`
+   3. `.github/skills/create-build/SKILL.md`
+   4. `.github/skills/create-actions/SKILL.md`
+   5. `.github/skills/check/SKILL.md`
 3. Після кожного кроку перевір його очікуваний результат і збережи фактичні дані для наступного: статус Git та `.gitignore`; scaffold-файли; результат CMake/CTest і `BasicAddition`; CI-скрипти, workflow, executable bit та artifact-конфігурацію; фінальні статуси перевірки.
 4. Негайно зупинись при першій помилці або конфлікті з користувацьким вмістом. Не запускай залежні наступні кроки й не продовжуй після помилки, щоб не створювати частково некоректні конфігурації. Перед зупинкою зафіксуй, які кроки пройшли, а який саме не пройшов.
 5. Повторний запуск має бути безпечним та ідемпотентним: перед кожною зміною перевіряй файл; залишай вже коректні файли без змін; доповнюй `.gitignore` лише відсутніми правилами; не дублюй targets, залежності, тести, workflow, тригери, jobs чи кроки.
@@ -60,7 +63,7 @@ ctest --test-dir build -C Release --output-on-failure
 test -x ci.sh
 ```
 
-Окремо перевір структуру workflow, triggers, matrix, запуск тільки скриптів, унікальні artifact names та відсутність секретів згідно з `/check`. Ці команди є орієнтирами перевірки; точний набір і обробку помилок визначають відповідні prompt-файли.
+Окремо перевір структуру workflow, triggers, matrix, запуск тільки скриптів, унікальні artifact names та відсутність секретів згідно з `/check`. Ці команди є орієнтирами перевірки; точний набір і обробку помилок визначає відповідний skill `/check`.
 
 ## Повідомлення про помилку та дії при збої
 

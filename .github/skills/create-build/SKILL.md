@@ -1,11 +1,14 @@
 ---
-description: Створює CMake-збірку C++17 та Google Test/CTest перевірку BasicAddition за skill build-and-test.
-agent: Build Engineer
+name: create-build
+description: "Створює CMake-збірку C++17 та Google Test/CTest перевірку BasicAddition за skill build-and-test."
+disable-model-invocation: true
 ---
+
+Дотримуйся ролі, правил роботи з файлами, заборонених дій і критеріїв завершення з [agent manifest](../../agents/build-engineer.agent.md).
 
 # `/create-build`
 
-Виконай інструкції зі skill [.github/skills/build-and-test/SKILL.md](../skills/build-and-test/SKILL.md). Прочитай його повністю та застосуй до наявного scaffold, зокрема всі технічні вимоги, ідемпотентність і перевірки.
+Виконай інструкції зі skill [build-and-test](../build-and-test/SKILL.md). Прочитай його повністю та застосуй до наявного scaffold, зокрема всі технічні вимоги, ідемпотентність і перевірки.
 
 ## Передумови
 

@@ -1,11 +1,14 @@
 ---
-description: Створює кросплатформні CI-скрипти та GitHub Actions workflow за skill github-actions.
-agent: Build Engineer
+name: create-actions
+description: "Створює кросплатформні CI-скрипти та GitHub Actions workflow за skill github-actions."
+disable-model-invocation: true
 ---
+
+Дотримуйся ролі, правил роботи з файлами, заборонених дій і критеріїв завершення з [agent manifest](../../agents/build-engineer.agent.md).
 
 # `/create-actions`
 
-Виконай інструкції зі skill [.github/skills/github-actions/SKILL.md](../skills/github-actions/SKILL.md). Прочитай його повністю та застосуй після успішного створення і перевірки CMake-проєкту й тесту `BasicAddition`.
+Виконай інструкції зі skill [github-actions](../github-actions/SKILL.md). Прочитай його повністю та застосуй після успішного створення і перевірки CMake-проєкту й тесту `BasicAddition`.
 
 ## Передумови
 

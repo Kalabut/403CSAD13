@@ -1,7 +1,10 @@
 ---
-description: Перевіряє або ініціалізує Git-репозиторій, ідемпотентно оновлює .gitignore та показує git status.
-agent: Build Engineer
+name: git-init
+description: "Перевіряє або ініціалізує Git-репозиторій, ідемпотентно оновлює .gitignore та показує git status."
+disable-model-invocation: true
 ---
+
+Дотримуйся ролі, правил роботи з файлами, заборонених дій і критеріїв завершення з [agent manifest](../../agents/build-engineer.agent.md).
 
 # `/git-init`
 
