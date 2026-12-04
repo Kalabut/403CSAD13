@@ -2,6 +2,7 @@
 
 **ПІБ:** Крупський Ілля Олегович
 **Група:** КІ-303
+**Репозиторій:** 403CSAD13
 **Варіант:** 13 (1 — C++, CMake, Google Test / CTest)
 
 ## Про проєкт
@@ -10,7 +11,7 @@
 
 ## Запуск агента у VS Code
 
-Відкрийте каталог проєкту у VS Code і перейдіть до Copilot Chat. Після створення файлів агента та команд у `.github/agents/` і `.github/prompts/` виберіть **Build Engineer** у списку агентів і запускайте slash-команди в Copilot Chat:
+Відкрийте каталог проєкту у VS Code і перейдіть до Copilot Chat. Manifest **Build Engineer**, усі 3 skills у `.github/skills/` та 6 команд у `.github/prompts/` уже створені й готові до запуску через агента **Build Engineer** у Copilot Chat. Виберіть його у списку агентів і запускайте потрібні slash-команди:
 
 1. `/init` — послідовно перевірити передумови й оркеструвати початкове налаштування.
 2. `/git-init` — перевірити Git-репозиторій, за потреби ініціалізувати його, створити або оновити `.gitignore` для `build/` і кешів та показати `git status`.
@@ -19,16 +20,30 @@
 5. `/create-actions` — створити `ci.sh`, `ci.bat` і `.github/workflows/ci.yml` із матрицею `ubuntu-latest`, `windows-latest`, `macos-latest`, де workflow викликає лише ці скрипти.
 6. `/check` — перевірити файли, конфігурацію, збірку й тест.
 
-Цей етап проєктування створює лише README, архітектурний опис і manifest агента. Команди з’являться в Copilot Chat після додавання відповідних prompt-файлів; skills також мають бути створені перед повноцінним запуском агента. Деталі їхньої взаємодії наведено в [docs/architecture.md](docs/architecture.md).
+Деталі структури та взаємодії компонентів наведено в [docs/architecture.md](docs/architecture.md).
 
-## Збірка й запуск майбутнього проєкту
+## Збірка й запуск проєкту
 
 Після виконання `/create-build` з кореня проєкту виконайте:
 
 ```sh
 cmake -S . -B build
 cmake --build build --config Release
-ctest --test-dir build --build-config Release --output-on-failure
+ctest --test-dir build -C Release --output-on-failure
 ```
 
-Запускайте виконуваний файл `hello`, який CMake розмістить у каталозі збірки відповідно до платформи та конфігурації. На Unix-подібних системах типовий шлях — `build/hello`; у Visual Studio генераторі CMake він може бути `build/Release/hello.exe`. Скрипти `ci.sh` і `ci.bat`, створені командою `/create-actions`, інкапсулюють платформні відмінності для локальної та CI-збірки.
+Запуск виконуваного файлу:
+
+```sh
+./build/hello                 # Linux/macOS
+.\build\Release\hello.exe     # Windows із Visual Studio generator
+```
+
+Також можна виконати конфігурацію, збірку й тести через скрипт для своєї платформи:
+
+```sh
+./ci.sh   # Linux/macOS
+ci.bat    # Windows
+```
+
+Скрипти `ci.sh` і `ci.bat`, створені командою `/create-actions`, інкапсулюють платформні відмінності для локальної та CI-збірки.
