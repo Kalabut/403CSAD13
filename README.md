@@ -20,7 +20,7 @@
 5. `/create-actions` — створити `ci.sh`, `ci.bat` і `.github/workflows/ci.yml` із матрицею `ubuntu-latest`, `windows-latest`, `macos-latest`, де workflow викликає лише ці скрипти.
 6. `/check` — перевірити файли, конфігурацію, збірку й тест.
 
-Команди оформлено як `.github/skills/<назва>/SKILL.md` з `disable-model-invocation: true`, а не як `.github/prompts/*.prompt.md`, відповідно до міграції prompt-файлів у VS Code Insiders. Деталі структури та взаємодії компонентів наведено в [docs/architecture.md](docs/architecture.md).
+Команди оформлено як `.github/skills/<назва>/SKILL.md` з `disable-model-invocation: true`, а не як `.github/prompts/*.prompt.md`, відповідно до міграції prompt-файлів у VS Code Insiders. Детальні інструкції користувача наведені в [docs/usage.md](docs/usage.md), структура та взаємодія компонентів — у [docs/architecture.md](docs/architecture.md), а хронологія запитів і виправлень — у [docs/ai-prompts.md](docs/ai-prompts.md).
 
 ## Збірка й запуск проєкту
 
