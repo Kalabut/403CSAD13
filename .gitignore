@@ -6,3 +6,9 @@ Testing/
 *.tmp
 *.swp
 *~
+# VHDL / GHDL / Yosys / nextpnr
+*.cf
+*.ghw
+*.vcd
+*.json
+*.asc
